@@ -170,7 +170,10 @@ public class ReplacingServiceImpl implements ReplacingService {
     String text = extendedDocument.getBaseText(startLine, endLine);
     final List<Integer> lineMap = makeLineMap(text);
     try {
-      Matcher matcher = Pattern.compile(pattern.getLeft(), Pattern.CASE_INSENSITIVE).matcher(text);
+      Matcher matcher =
+          Pattern.compile(
+                  pattern.getLeft(), Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CHARACTER_CLASS)
+              .matcher(text);
       while (matcher.find()) {
         Range range =
             new Range(

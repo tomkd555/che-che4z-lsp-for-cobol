@@ -897,7 +897,7 @@ UNKNOWN_EXEC : E X E C [ \n\r]+
         )
         ;
 
-IDENTIFIER : [a-zA-Z0-9][-_a-zA-Z0-9]*;
+IDENTIFIER : [a-zA-Z0-9\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFF9F][-_a-zA-Z0-9\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFF9F]*;
 
 // treat all the non-processed tokens as errors
 ERRORCHAR : . ;
